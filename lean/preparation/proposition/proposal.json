@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a(n)=\\frac{(9n)!\\,(n/2)!}{(3n)!\\,(2n)!\\,(9n/2)!}.",
+      "id": "half-index-ratio",
+      "lean_fragment": "noncomputable def a347858 (n : ℕ) : ℝ :=\n  (Nat.factorial (9 * n) : ℝ) /\n      ((Nat.factorial (3 * n) : ℝ) * (Nat.factorial (2 * n) : ℝ)) *\n    (Real.Gamma (1 + (n : ℝ) / 2) / Real.Gamma (1 + 9 * (n : ℝ) / 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The fractional factorials are evaluated by $x!=\\Gamma(1+x)$.",
+      "id": "gamma-convention",
+      "lean_fragment": "(Real.Gamma (1 + (n : ℝ) / 2) / Real.Gamma (1 + 9 * (n : ℝ) / 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $a(n)\\in\\mathbb{Z}$ for every $n$, including $n=0$?",
+      "id": "all-natural-indices",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∃ z : ℤ, (z : ℝ) = a347858 n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d93b799877ac53c685064cfcd3e0cf4124e9b52d",
+  "reading": {
+    "en": {
+      "contribution": "The target defines the real ratio with the five factorial factors of A347858 and expresses integrality at every natural index, including zero.",
+      "credit": "Peter Bala posed the conjecture in August 2016 and is credited in OEIS A347858 on September 19, 2021. V. I. Vasyunin’s ratio, as tabulated by Jonathan W. Bober, supplies the even subsequence. Written evidence for all positive indices is Roberto Blanco Gómez’s Corollary 1.5 (Zenodo 23426707); the value at zero is 1 by Γ(1) = 1.",
+      "motivation": "Bala asked whether Vasyunin’s integral factorial ratio with coefficients [18, 1] and [9, 6, 4] stays integral at half-index inputs under the Gamma convention. The even indices recover A295437 and the odd indices involve two half-integer factorial arguments.",
+      "statement": "Define a real sequence for $n\\in\\mathbb{Z}_{\\ge 0}$ by\n$$\na(n)=\\frac{(9n)!\\,(n/2)!}{(3n)!\\,(2n)!\\,(9n/2)!}.\n$$\nThe fractional factorials are evaluated by $x!=\\Gamma(1+x)$. Is $a(n)\\in\\mathbb{Z}$ for every $n$, including $n=0$?",
+      "title": "Bala’s half-index factorial-ratio integrality conjecture for OEIS A347858"
+    },
+    "zh": {
+      "contribution": "冻结目标按 A347858 的五个阶乘因子定义实数比值，并以整数的实数像表达每个自然数下标处的整性，含零项。",
+      "credit": "Peter Bala 于 2016 年 8 月提出猜想，OEIS A347858 的署名日期为 2021 年 9 月 19 日。V. I. Vasyunin 的整数阶乘比见 Jonathan W. Bober 的表 2 第 7 项。Roberto Blanco Gómez 的推论 1.5（Zenodo 23426707）给出正下标的书面证明，零项由 Γ(1) = 1 得出。",
+      "motivation": "Bala 将 Vasyunin 的整数阶乘比 [18, 1] / [9, 6, 4] 的指标换成 n/2，询问按 Gamma 函数定义阶乘后是否仍逐项取整。偶数下标还原成 A295437，奇数下标出现两个半整数阶乘自变量。",
+      "statement": "对每个 $n\\in\\mathbb{Z}_{\\ge 0}$，定义实数数列\n$$\na(n)=\\frac{(9n)!\\,(n/2)!}{(3n)!\\,(2n)!\\,(9n/2)!}.\n$$\n分数阶乘按 $x!=\\Gamma(1+x)$ 计算。问每一项 $a(n)$ 是否均为整数，包括 $n=0$？",
+      "title": "Bala 的半指标阶乘比整性猜想（OEIS A347858）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-061128-C9A7-BalaA347858HalfIndexIntegrality",
+  "review_scope": {
+    "boundary_cases": "At n = 0 all five factorials are 1, including the two factors Γ(1). Even and odd indices are both included. At odd indices the two fractional factorial arguments are positive half-integers.",
+    "correspondence": {
+      "conclusion": "For each such index an integer z has real image equal to a347858 n.",
+      "correspondence": "The frozen Target.lean gives the same ratio as a product of two real quotients. Multiplying numerators and denominators gives the single fraction displayed in the frozen manuscript. The integer witness states ordinary membership in ℤ inside ℝ.",
+      "definitions": "Substituting n/2 into the five factors of Bala’s u(n) gives numerator (9n)! and (n/2)! and denominator (9n/2)!, (3n)!, and (2n)!. The first three integer-argument factorials in the Lean definition are cast to ℝ. By the convention on p. 1 the two fractional factors are Real.Gamma (1 + (n : ℝ) / 2) and Real.Gamma (1 + 9 * (n : ℝ) / 2).",
+      "hypotheses": "The only index restriction in the quoted integrality sentence is n ≥ 0. Quantification over ℕ enforces exactly that restriction.",
+      "reviewer": "site-review-TjX2PWn4TK_QrqucgF_GNMOXcsFXeaPEM68pwE44ycM",
+      "scope": "The scope is Peter Bala’s first substitution u(n/2) for the [18,1]/[9,6,4] ratio in Some integer ratios of factorials (August 2016), p. 6, restated by Bala in OEIS A347858. The u(n/3) substitution, the OEIS ordinary generating function conjecture, and the OEIS supercongruences each have their own statement.",
+      "source_statement": "Bala p. 6, first of the two substitutions for uₙ([18, 1], [9, 6, 4]), followed by the conjecture of integrality for n ≥ 0. OEIS A347858 %N, %C and %O corroborate the ratio, convention and starting index."
+    },
+    "dependencies": "The frozen definition uses Mathlib Nat.factorial, Real.Gamma, arithmetic in ℝ, and the integer cast. The historical and written proof references supply context without any additional hypothesis.",
+    "domains": "The index is a natural number including zero, the fractional arguments and the ratio are real, and the integral value is witnessed by the real cast of an integer.",
+    "nonvacuity": "The ordinary denominator factorials are positive, and 1 + 9n/2 is positive for all natural n, so the real Gamma denominator is positive and the division expresses the ordinary ratio for every index.",
+    "preparer": "site-publication-d93b799877ac53c685064cfcd3e0cf4124e9b52d",
+    "reviewer": "site-review-TjX2PWn4TK_QrqucgF_GNMOXcsFXeaPEM68pwE44ycM",
+    "source_sha256": "5df1eda3acf03dbe24d0320d5ff69ea95077d1259ef16c2f062a86ff98cf81ce",
+    "target_digest": "cd93c657627e4a4bea797982798ca9b0d9f3470413d97132a81f7b033ac47af6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "Bala, Some integer ratios of factorials (August 2016), p. 6, first displayed substitution u(n/2) for u_n([18, 1], [9, 6, 4]) and the following integrality sentence. OEIS A347858, %N, %C, %O and %A.",
+    "path": "README.md",
+    "prior_credit": "The sporadic integral factorial ratio of V. I. Vasyunin in J. W. Bober’s Table 2, line 7, gives the even-index subsequence A295437. Roberto Blanco Gómez proves integrality for all positive indices of A347858 in Corollary 1.5 of his preprint dated October 16, 2026 (DOI 10.5281/zenodo.23426707, Zenodo publication date October 17, 2026). The factorial ratio has value 1 at index zero by the Gamma definition.",
+    "revision": "d93b799877ac53c685064cfcd3e0cf4124e9b52d",
+    "sha256": "5df1eda3acf03dbe24d0320d5ff69ea95077d1259ef16c2f062a86ff98cf81ce"
+  },
+  "source_digest": "5df1eda3acf03dbe24d0320d5ff69ea95077d1259ef16c2f062a86ff98cf81ce",
+  "sources": {
+    "README.md": {
+      "sha256": "5df1eda3acf03dbe24d0320d5ff69ea95077d1259ef16c2f062a86ff98cf81ce"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Gamma.Basic\nimport Mathlib.Data.Nat.Factorial.Basic\n\n/-- Peter Bala's A347858 with fractional factorials interpreted via the real Gamma function. -/\nnoncomputable def a347858 (n : ℕ) : ℝ :=\n  (Nat.factorial (9 * n) : ℝ) /\n      ((Nat.factorial (3 * n) : ℝ) * (Nat.factorial (2 * n) : ℝ)) *\n    (Real.Gamma (1 + (n : ℝ) / 2) / Real.Gamma (1 + 9 * (n : ℝ) / 2))\n\n/-- Integrality of every term of A347858, starting at index zero. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∃ z : ℤ, (z : ℝ) = a347858 n\n",
+    "state": "preparing",
+    "target_digest": "cd93c657627e4a4bea797982798ca9b0d9f3470413d97132a81f7b033ac47af6"
+  },
+  "target_id": "proposition"
+}

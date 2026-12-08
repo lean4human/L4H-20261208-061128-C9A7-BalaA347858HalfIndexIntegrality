@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 0 all five factorials are 1, including the two factors Γ(1). Even and odd indices are both included. At odd indices the two fractional factorial arguments are positive half-integers.",
+      "clause": "half-index-ratio",
+      "conclusion": "The Lean expression equals the source ratio for each natural n.",
+      "definitions": "Substituting n/2 into the five factors of Bala’s u(n) gives numerator (9n)! and (n/2)! and denominator (9n/2)!, (3n)!, and (2n)!. The first three integer-argument factorials in the Lean definition are cast to ℝ. By the convention on p. 1 the two fractional factors are Real.Gamma (1 + (n : ℝ) / 2) and Real.Gamma (1 + 9 * (n : ℝ) / 2).",
+      "dependencies": "The frozen definition uses Mathlib Nat.factorial, Real.Gamma, arithmetic in ℝ, and the integer cast. The historical and written proof references supply context without any additional hypothesis.",
+      "hypotheses": "The only index restriction in the quoted integrality sentence is n ≥ 0. Quantification over ℕ enforces exactly that restriction.",
+      "nonvacuity": "The ordinary denominator factorials are positive, and 1 + 9n/2 is positive for all natural n, so the real Gamma denominator is positive and the division expresses the ordinary ratio for every index.",
+      "quantifiers": "The index is a natural number including zero, the fractional arguments and the ratio are real, and the integral value is witnessed by the real cast of an integer.",
+      "scope_and_credit": "The scope is Peter Bala’s first substitution u(n/2) for the [18,1]/[9,6,4] ratio in Some integer ratios of factorials (August 2016), p. 6, restated by Bala in OEIS A347858. The u(n/3) substitution, the OEIS ordinary generating function conjecture, and the OEIS supercongruences each have their own statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 all five factorials are 1, including the two factors Γ(1). Even and odd indices are both included. At odd indices the two fractional factorial arguments are positive half-integers.",
+      "clause": "gamma-convention",
+      "conclusion": "The two real Gamma values implement both fractional factorials in the source.",
+      "definitions": "Both Gamma inputs are 1 plus the indicated real quotient. The other three Gamma-factorial evaluations agree with ordinary natural factorials.",
+      "dependencies": "The frozen definition uses Mathlib Nat.factorial, Real.Gamma, arithmetic in ℝ, and the integer cast. The historical and written proof references supply context without any additional hypothesis.",
+      "hypotheses": "The only index restriction in the quoted integrality sentence is n ≥ 0. Quantification over ℕ enforces exactly that restriction.",
+      "nonvacuity": "The ordinary denominator factorials are positive, and 1 + 9n/2 is positive for all natural n, so the real Gamma denominator is positive and the division expresses the ordinary ratio for every index.",
+      "quantifiers": "The index is a natural number including zero, the fractional arguments and the ratio are real, and the integral value is witnessed by the real cast of an integer.",
+      "scope_and_credit": "The scope is Peter Bala’s first substitution u(n/2) for the [18,1]/[9,6,4] ratio in Some integer ratios of factorials (August 2016), p. 6, restated by Bala in OEIS A347858. The u(n/3) substitution, the OEIS ordinary generating function conjecture, and the OEIS supercongruences each have their own statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 all five factorials are 1, including the two factors Γ(1). Even and odd indices are both included. At odd indices the two fractional factorial arguments are positive half-integers.",
+      "clause": "all-natural-indices",
+      "conclusion": "For each such index an integer z has real image equal to a347858 n.",
+      "definitions": "The quantifier ranges over n : ℕ and the witness over z : ℤ, with equality in ℝ.",
+      "dependencies": "The frozen definition uses Mathlib Nat.factorial, Real.Gamma, arithmetic in ℝ, and the integer cast. The historical and written proof references supply context without any additional hypothesis.",
+      "hypotheses": "The only index restriction in the quoted integrality sentence is n ≥ 0. Quantification over ℕ enforces exactly that restriction.",
+      "nonvacuity": "The ordinary denominator factorials are positive, and 1 + 9n/2 is positive for all natural n, so the real Gamma denominator is positive and the division expresses the ordinary ratio for every index.",
+      "quantifiers": "The index is a natural number including zero, the fractional arguments and the ratio are real, and the integral value is witnessed by the real cast of an integer.",
+      "scope_and_credit": "The scope is Peter Bala’s first substitution u(n/2) for the [18,1]/[9,6,4] ratio in Some integer ratios of factorials (August 2016), p. 6, restated by Bala in OEIS A347858. The u(n/3) substitution, the OEIS ordinary generating function conjecture, and the OEIS supercongruences each have their own statement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "47f5558ebdd4572fac8cc560d57c9a8457e68b92d270b725bbf5f5664930adea",
+  "repository": "lean4human/L4H-20261208-061128-C9A7-BalaA347858HalfIndexIntegrality",
+  "reviewer_operation": "site-review-TjX2PWn4TK_QrqucgF_GNMOXcsFXeaPEM68pwE44ycM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The page 6 formula and shared integrality sentence supply all five factors and the universal quantifier for the first substitution. The page 1 convention fixes the two fractional factorials. OEIS A347858 independently confirms the coefficients, index zero and attribution. The bilingual production content and the frozen manuscript express this same proposition. Both target copies agree byte for byte with the accepted Lean input. The later full written proof is specifically credited in the production registration.",
+  "source_digest": "5df1eda3acf03dbe24d0320d5ff69ea95077d1259ef16c2f062a86ff98cf81ce",
+  "target_id": "proposition"
+}

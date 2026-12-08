@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-061128-C9A7-BalaA347858HalfIndexIntegrality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Define a real sequence for $n\\in\\mathbb{Z}_{\\ge 0}$ by\n$$\na(n)=\\frac{(9n)!\\,(n/2)!}{(3n)!\\,(2n)!\\,(9n/2)!}.\n$$\nThe fractional factorials are evaluated by $x!=\\Gamma(1+x)$. Is $a(n)\\in\\mathbb{Z}$ for every $n$, including $n=0$?",
+          "title": "Bala’s half-index factorial-ratio integrality conjecture for OEIS A347858",
+          "value": "The even indices recover a sporadic integral factorial ratio of Vasyunin. The odd indices test whether integrality persists when two factorial arguments are half-integers."
+        },
+        "zh": {
+          "statement": "对每个 $n\\in\\mathbb{Z}_{\\ge 0}$，定义实数数列\n$$\na(n)=\\frac{(9n)!\\,(n/2)!}{(3n)!\\,(2n)!\\,(9n/2)!}.\n$$\n分数阶乘按 $x!=\\Gamma(1+x)$ 计算。问每一项 $a(n)$ 是否均为整数，包括 $n=0$？",
+          "title": "Bala 的半指标阶乘比整性猜想（OEIS A347858）",
+          "value": "偶数项给出 Vasyunin 的一个散例整数阶乘比。奇数项考察两个阶乘的自变量为半整数时，所得阶乘比是否仍为整数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "Bala, Some integer ratios of factorials (August 2016), p. 6, first displayed substitution u(n/2) for u_n([18, 1], [9, 6, 4]) and the following integrality sentence. OEIS A347858, %N, %C, %O and %A.",
+        "path": "README.md",
+        "prior_credit": "The sporadic integral factorial ratio of V. I. Vasyunin in J. W. Bober’s Table 2, line 7, gives the even-index subsequence A295437. Roberto Blanco Gómez proves integrality for all positive indices of A347858 in Corollary 1.5 of his preprint dated October 16, 2026 (DOI 10.5281/zenodo.23426707, Zenodo publication date October 17, 2026). The factorial ratio has value 1 at index zero by the Gamma definition.",
+        "revision": "d93b799877ac53c685064cfcd3e0cf4124e9b52d",
+        "sha256": "5df1eda3acf03dbe24d0320d5ff69ea95077d1259ef16c2f062a86ff98cf81ce"
+      },
+      "state": "preparing",
+      "target_digest": "cd93c657627e4a4bea797982798ca9b0d9f3470413d97132a81f7b033ac47af6"
+    }
+  }
 }

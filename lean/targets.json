@@ -24,6 +24,30 @@
           "value": "偶数项给出 Vasyunin 的一个散例整数阶乘比。奇数项考察两个阶乘的自变量为半整数时，所得阶乘比是否仍为整数。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 0 all five factorials are 1, including the two factors Γ(1). Even and odd indices are both included. At odd indices the two fractional factorial arguments are positive half-integers.",
+        "correspondence": {
+          "conclusion": "For each such index an integer z has real image equal to a347858 n.",
+          "correspondence": "The frozen Target.lean gives the same ratio as a product of two real quotients. Multiplying numerators and denominators gives the single fraction displayed in the frozen manuscript. The integer witness states ordinary membership in ℤ inside ℝ.",
+          "definitions": "Substituting n/2 into the five factors of Bala’s u(n) gives numerator (9n)! and (n/2)! and denominator (9n/2)!, (3n)!, and (2n)!. The first three integer-argument factorials in the Lean definition are cast to ℝ. By the convention on p. 1 the two fractional factors are Real.Gamma (1 + (n : ℝ) / 2) and Real.Gamma (1 + 9 * (n : ℝ) / 2).",
+          "hypotheses": "The only index restriction in the quoted integrality sentence is n ≥ 0. Quantification over ℕ enforces exactly that restriction.",
+          "reviewer": "site-review-TjX2PWn4TK_QrqucgF_GNMOXcsFXeaPEM68pwE44ycM",
+          "scope": "The scope is Peter Bala’s first substitution u(n/2) for the [18,1]/[9,6,4] ratio in Some integer ratios of factorials (August 2016), p. 6, restated by Bala in OEIS A347858. The u(n/3) substitution, the OEIS ordinary generating function conjecture, and the OEIS supercongruences each have their own statement.",
+          "source_statement": "Bala p. 6, first of the two substitutions for uₙ([18, 1], [9, 6, 4]), followed by the conjecture of integrality for n ≥ 0. OEIS A347858 %N, %C and %O corroborate the ratio, convention and starting index."
+        },
+        "dependencies": "The frozen definition uses Mathlib Nat.factorial, Real.Gamma, arithmetic in ℝ, and the integer cast. The historical and written proof references supply context without any additional hypothesis.",
+        "domains": "The index is a natural number including zero, the fractional arguments and the ratio are real, and the integral value is witnessed by the real cast of an integer.",
+        "evidence": {
+          "audit_sha256": "c556d84408117142265bf7a742cbb1fb18f0ca4349d22268fe1455fe7bcc876c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "47f5558ebdd4572fac8cc560d57c9a8457e68b92d270b725bbf5f5664930adea"
+        },
+        "nonvacuity": "The ordinary denominator factorials are positive, and 1 + 9n/2 is positive for all natural n, so the real Gamma denominator is positive and the division expresses the ordinary ratio for every index.",
+        "preparer": "site-publication-d93b799877ac53c685064cfcd3e0cf4124e9b52d",
+        "reviewer": "site-review-TjX2PWn4TK_QrqucgF_GNMOXcsFXeaPEM68pwE44ycM",
+        "source_sha256": "5df1eda3acf03dbe24d0320d5ff69ea95077d1259ef16c2f062a86ff98cf81ce",
+        "target_digest": "cd93c657627e4a4bea797982798ca9b0d9f3470413d97132a81f7b033ac47af6"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "d93b799877ac53c685064cfcd3e0cf4124e9b52d",
         "sha256": "5df1eda3acf03dbe24d0320d5ff69ea95077d1259ef16c2f062a86ff98cf81ce"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cd93c657627e4a4bea797982798ca9b0d9f3470413d97132a81f7b033ac47af6"
     }
   }
